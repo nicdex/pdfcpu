@@ -346,7 +346,7 @@ func extractRadioButtonGroup(xRefTable *model.XRefTable, page int, d types.Dict,
 
 	if s, _, err := xRefTable.DereferenceNameEntry(d, "V"); err != nil {
 		return nil, fmt.Errorf("radio button group %s: %w", id, err)
-	} else if s != nil {
+	} else if s != nil && s.Value() != "Off" {
 		n, err := resolveOption(s.Value(), opts, explicit)
 		if err != nil {
 			return nil, err
